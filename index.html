@@ -161,6 +161,25 @@
         @keyframes fall {
             to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
         }
+        .family-info {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-left: 4px solid #43a047;
+            padding: 15px;
+            border-radius: 0 12px 12px 0;
+        }
+        .family-info ul {
+            margin: 8px 0 0 20px;
+            list-style: none;
+        }
+        .family-info ul li {
+            padding: 3px 0;
+            font-weight: 600;
+        }
+        .family-info ul li::before {
+            content: "✓ ";
+            color: #43a047;
+            font-weight: 800;
+        }
         @media (max-width: 480px) {
             .hero h1 { font-size: 2.2em; }
             .hero .subtitle { font-size: 1.2em; }
@@ -173,7 +192,7 @@
         <h1>Fête de Jules!</h1>
         <div class="age-badge">4 ans</div>
         <div class="subtitle">Après-midi jeux et piscine</div>
-        <div class="characters">🐕‍🦺🦸🕷️🎉🎈</div>
+        <div class="characters">🐶🦸🏻‍♂️🕷️🥳🎈</div>
     </div>
     <div class="card">
         <h2><span class="icon">📍</span> Les détails</h2>
@@ -195,6 +214,15 @@
             <div class="info-item">
                 <strong>🌧️ En cas de pluie</strong>
                 <p>La fête sera chez nous — pas de stress, il ne manque pas de jeux!</p>
+            </div>
+            <div class="family-info">
+                <strong>👨‍👩‍👧‍👦 Toute la famille est bienvenue!</strong>
+                <p>Les parents sont les bienvenus pour rester pendant la fête. N'hésitez pas à venir avec les frères et sœurs — plus on est de fous, plus on rit!</p>
+                <ul>
+                    <li>Un ou deux parents peuvent rester</li>
+                    <li>Frères et sœurs bienvenus</li>
+                    <li>Précisez le nombre de personnes dans le formulaire</li>
+                </ul>
             </div>
         </div>
     </div>
@@ -218,9 +246,15 @@
     </div>
     <div class="card">
         <h2><span class="icon">✅</span> Confirmez votre présence!</h2>
-        <p>Cliquez sur le bouton pour nous dire si vous serez des nôtres et quelles dates fonctionnent pour vous.</p>
+        <p>Cliquez sur le bouton pour nous dire si vous serez des nôtres. Dans le formulaire, vous pourrez indiquer :</p>
+        <ul style="margin: 10px 0 5px 20px; color: #555;">
+            <li style="padding: 4px 0;">Le nom de l'enfant invité</li>
+            <li style="padding: 4px 0;">Combien de parents seront présents (1, 2 ou aucun)</li>
+            <li style="padding: 4px 0;">Si des frères et sœurs viendront (et combien)</li>
+            <li style="padding: 4px 0;">Vos disponibilités pour les dates proposées</li>
+        </ul>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfph6OovOepOC4fwFal4LOolHjAx54oIya2jDbbI2WeZ3kkw/viewform" class="rsvp-btn" target="_blank">
-            🎉 Je confirme ma présence!
+            🥳 Je confirme ma présence!
         </a>
         <p style="margin-top: 12px; text-align: center; font-size: 0.85em; color: #888;">
             Vous pourrez modifier votre réponse à tout moment.
@@ -231,7 +265,7 @@
         <p style="margin-top:5px;">Questions? brunoccoulombe@gmail.com</p>
     </div>
     <script>
-        const emojis = ['🎈','🎉','⭐','🕷️','🐕','🦴','🕸️','🎂','🎁','🧁'];
+        const emojis = ['🎈','🥳','⭐','🕷️','🐶','🦴','🕸️','🎂','🎁','🧁'];
         function createConfetti() {
             const el = document.createElement('div');
             el.className = 'confetti';
