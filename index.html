@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Fête de Jules — 4 ans!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #1a1a6e 0%, #2d2daa 30%, #e63946 70%, #ff6b6b 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+        .hero {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+        }
+        .hero h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3em;
+            color: #fff;
+            text-shadow: 3px 3px 0 #e63946, 6px 6px 0 rgba(0,0,0,0.2);
+            margin-bottom: 5px;
+            animation: bounce 2s ease infinite;
+        }
+        .hero .subtitle {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5em;
+            color: #ffd166;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+        }
+        .hero .age-badge {
+            display: inline-block;
+            background: #ffd166;
+            color: #1a1a6e;
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5em;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: pulse 1.5s ease infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .characters { text-align: center; font-size: 3em; margin: 10px 0; }
+        .card {
+            max-width: 600px;
+            margin: 20px auto;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+        .card h2 {
+            font-family: 'Fredoka One', cursive;
+            color: #1a1a6e;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h2 .icon { font-size: 1.3em; }
+        .info-grid { display: grid; gap: 12px; margin-bottom: 10px; }
+        .info-item {
+            background: linear-gradient(135deg, #f0f4ff, #e8ecff);
+            border-left: 4px solid #2d2daa;
+            padding: 15px;
+            border-radius: 0 12px 12px 0;
+        }
+        .info-item.highlight {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left-color: #e63946;
+        }
+        .info-item strong {
+            color: #1a1a6e;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .info-item p { margin-top: 4px; font-size: 1.05em; font-weight: 600; }
+        .dates-section { margin: 15px 0; }
+        .date-option {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .date-option.primary {
+            background: linear-gradient(135deg, #e63946, #ff6b6b);
+            color: white;
+            font-size: 1.05em;
+        }
+        .date-option.alt {
+            background: #f0f4ff;
+            color: #1a1a6e;
+            border: 2px dashed #2d2daa;
+        }
+        .date-option .star { margin-right: 10px; font-size: 1.2em; }
+        .note {
+            background: #fff9e6;
+            border: 1px solid #ffd166;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 0.95em;
+            color: #6b5a00;
+        }
+        .note strong { color: #e63946; }
+        .rsvp-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #e63946, #ff4757);
+            color: white;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.4em;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(230,57,70,0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+        .rsvp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230,57,70,0.5);
+        }
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9em;
+        }
+        .confetti {
+            position: fixed;
+            top: -10px;
+            font-size: 1.5em;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2em; }
+            .hero .subtitle { font-size: 1.2em; }
+            .card { margin: 15px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Fête de Jules!</h1>
+        <div class="age-badge">4 ans</div>
+        <div class="subtitle">Après-midi jeux et piscine</div>
+        <div class="characters">🐕‍🦺🦸🕷️🎉🎈</div>
+    </div>
+    <div class="card">
+        <h2><span class="icon">📍</span> Les détails</h2>
+        <div class="info-grid">
+            <div class="info-item highlight">
+                <strong>📅 Date principale</strong>
+                <p>Dimanche 26 juillet 2026</p>
+                <span style="font-size:0.85em; color:#666;">(La veille de son anniversaire le 27 juillet!)</span>
+            </div>
+            <div class="info-item">
+                <strong>🕐 Heure</strong>
+                <p>13h à 17h — arrivez et partez comme vous le souhaitez!</p>
+            </div>
+            <div class="info-item">
+                <strong>📍 Lieu</strong>
+                <p>Parc St-Geneviève, Sainte-Foy</p>
+                <span style="font-size:0.85em; color:#666;">Jeux + super piscine municipale!</span>
+            </div>
+            <div class="info-item">
+                <strong>🌧️ En cas de pluie</strong>
+                <p>La fête sera chez nous — pas de stress, il ne manque pas de jeux!</p>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <h2><span class="icon">📅</span> Les dates possibles</h2>
+        <p style="margin-bottom: 12px;">La date par défaut est le <strong>26 juillet</strong>. Selon les disponibilités de chacun, on pourrait s'ajuster :</p>
+        <div class="dates-section">
+            <div class="date-option alt">
+                <span class="star">📌</span> Dimanche 19 juillet (option alternative)
+            </div>
+            <div class="date-option primary">
+                <span class="star">⭐</span> Dimanche 26 juillet (date principale!)
+            </div>
+            <div class="date-option alt">
+                <span class="star">📌</span> Dimanche 2 août (option alternative)
+            </div>
+        </div>
+        <div class="note">
+            <strong>📢 Note :</strong> La date finale sera confirmée dès que possible. On tient tout le monde au courant! En attendant, indiquez vos disponibilités dans le formulaire ci-dessous.
+        </div>
+    </div>
+    <div class="card">
+        <h2><span class="icon">✅</span> Confirmez votre présence!</h2>
+        <p>Cliquez sur le bouton pour nous dire si vous serez des nôtres et quelles dates fonctionnent pour vous.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfph6OovOepOC4fwFal4LOolHjAx54oIya2jDbbI2WeZ3kkw/viewform" class="rsvp-btn" target="_blank">
+            🎉 Je confirme ma présence!
+        </a>
+        <p style="margin-top: 12px; text-align: center; font-size: 0.85em; color: #888;">
+            Vous pourrez modifier votre réponse à tout moment.
+        </p>
+    </div>
+    <div class="footer">
+        <p>Avec amour, Bruno & Jules 🎂❤️</p>
+        <p style="margin-top:5px;">Questions? brunoccoulombe@gmail.com</p>
+    </div>
+    <script>
+        const emojis = ['🎈','🎉','⭐','🕷️','🐕','🦴','🕸️','🎂','🎁','🧁'];
+        function createConfetti() {
+            const el = document.createElement('div');
+            el.className = 'confetti';
+            el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            el.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 9000);
+        }
+        setInterval(createConfetti, 800);
+        for(let i = 0; i < 8; i++) createConfetti();
+    </script>
+</body>
+</html>
